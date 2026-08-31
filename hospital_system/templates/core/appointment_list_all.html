@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}All Appointments{% endblock %}
+{% block content %}
+<h4 class="mb-3">All Appointments</h4>
+<div class="mb-3">
+    <a href="?" class="btn btn-sm btn-outline-secondary {% if not status_filter %}active{% endif %}">All</a>
+    <a href="?status=PENDING" class="btn btn-sm btn-outline-secondary">Pending</a>
+    <a href="?status=CONFIRMED" class="btn btn-sm btn-outline-secondary">Confirmed</a>
+    <a href="?status=COMPLETED" class="btn btn-sm btn-outline-secondary">Completed</a>
+    <a href="?status=CANCELLED" class="btn btn-sm btn-outline-secondary">Cancelled</a>
+</div>
+<table class="table bg-white card p-2">
+    <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for a in appointments %}
+        <tr>
+            <td>{{ a.patient.user.get_full_name }}</td>
+            <td>Dr. {{ a.doctor.user.get_full_name }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+            <td><span class="status-badge status-{{ a.status }}">{{ a.get_status_display }}</span></td>
+            <td><a href="{% url 'bill_create' a.pk %}" class="btn btn-sm btn-outline-secondary">Bill</a></td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6" class="text-muted">No appointments found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

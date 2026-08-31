@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+<h4 class="mb-3">Patients</h4>
+<table class="table bg-white card p-2">
+    <thead><tr><th>Name</th><th>Gender</th><th>Blood Group</th><th>Phone</th><th>Address</th></tr></thead>
+    <tbody>
+    {% for p in patients %}
+        <tr>
+            <td>{{ p.user.get_full_name|default:p.user.username }}</td>
+            <td>{{ p.get_gender_display|default:"—" }}</td>
+            <td>{{ p.blood_group|default:"—" }}</td>
+            <td>{{ p.user.phone }}</td>
+            <td>{{ p.address|default:"—" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5" class="text-muted">No patients registered yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

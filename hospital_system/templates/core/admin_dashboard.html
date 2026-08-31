@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Admin Dashboard</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-2 col-6">
+        <div class="stat-card bg-navy"><h3>{{ stats.total_doctors }}</h3><p>Doctors</p></div>
+    </div>
+    <div class="col-md-2 col-6">
+        <div class="stat-card bg-teal"><h3>{{ stats.total_patients }}</h3><p>Patients</p></div>
+    </div>
+    <div class="col-md-2 col-6">
+        <div class="stat-card bg-warn"><h3>{{ stats.today_appointments }}</h3><p>Today's Appts</p></div>
+    </div>
+    <div class="col-md-2 col-6">
+        <div class="stat-card bg-navy"><h3>{{ stats.total_appointments }}</h3><p>Total Appts</p></div>
+    </div>
+    <div class="col-md-2 col-6">
+        <div class="stat-card bg-teal"><h3>₹{{ stats.total_revenue }}</h3><p>Revenue Collected</p></div>
+    </div>
+    <div class="col-md-2 col-6">
+        <div class="stat-card bg-danger-soft"><h3>{{ stats.pending_bills }}</h3><p>Unpaid Bills</p></div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card p-3">
+            <h5>Doctors per Department</h5>
+            <table class="table table-sm mt-2">
+                <thead><tr><th>Department</th><th>Doctors</th></tr></thead>
+                <tbody>
+                {% for d in dept_load %}
+                    <tr><td>{{ d.name }}</td><td>{{ d.doctor_count }}</td></tr>
+                {% empty %}
+                    <tr><td colspan="2" class="text-muted">No departments yet. <a href="{% url 'department_list' %}">Add one</a>.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card p-3">
+            <h5>Recent Appointments</h5>
+            <table class="table table-sm mt-2">
+                <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for a in recent_appointments %}
+                    <tr>
+                        <td>{{ a.patient.user.get_full_name }}</td>
+                        <td>Dr. {{ a.doctor.user.get_full_name }}</td>
+                        <td>{{ a.date }} {{ a.time }}</td>
+                        <td><span class="status-badge status-{{ a.status }}">{{ a.get_status_display }}</span></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4" class="text-muted">No appointments yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

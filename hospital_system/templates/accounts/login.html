@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Login - MediCare HMS{% endblock %}
+{% block content %}
+<div class="card auth-card">
+    <h3 class="mb-3 text-center">Sign In</h3>
+    <form method="post">
+        {% csrf_token %}
+        {% if form.errors %}
+            <div class="alert alert-danger">Invalid username or password.</div>
+        {% endif %}
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-brand w-100">Login</button>
+    </form>
+    <p class="text-center mt-3 mb-0">New patient? <a href="{% url 'signup' %}">Create an account</a></p>
+</div>
+{% endblock %}

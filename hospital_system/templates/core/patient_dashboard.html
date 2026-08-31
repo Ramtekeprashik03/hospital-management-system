@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Welcome, {{ patient.user.get_full_name|default:patient.user.username }}</h3>
+    <a href="{% url 'book_appointment_self' %}" class="btn btn-brand">+ Book Appointment</a>
+</div>
+
+<div class="card p-3 mb-4">
+    <h5>My Appointments</h5>
+    <table class="table table-sm mt-2">
+        <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        {% for a in appointments %}
+            <tr>
+                <td>Dr. {{ a.doctor.user.get_full_name }} ({{ a.doctor.specialization }})</td>
+                <td>{{ a.date }}</td>
+                <td>{{ a.time }}</td>
+                <td><span class="status-badge status-{{ a.status }}">{{ a.get_status_display }}</span></td>
+                <td>
+                    {% if a.status == 'PENDING' or a.status == 'CONFIRMED' %}
+                        <a href="{% url 'cancel_appointment' a.pk %}" class="btn btn-sm btn-outline-danger">Cancel</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5" class="text-muted">No appointments yet. <a href="{% url 'book_appointment_self' %}">Book one now</a>.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card p-3">
+    <h5>My Bills</h5>
+    <table class="table table-sm mt-2">
+        <thead><tr><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for b in bills %}
+            <tr>
+                <td>{{ b.appointment.date }}</td>
+                <td>₹{{ b.total_amount }}</td>
+                <td><span class="status-badge status-{% if b.status == 'PAID' %}COMPLETED{% else %}PENDING{% endif %}">{{ b.get_status_display }}</span></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="3" class="text-muted">No bills yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
